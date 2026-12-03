@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dental Lab Manager</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#050608">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{--bg:#050608;--panel:#101318;--panel2:#151a22;--line:#252c38;--text:#f4f7fb;--muted:#9aa5b5;--blue:#1677ff;--green:#20c982;--orange:#f4a340;--red:#ff5b67}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
+.app{display:flex;min-height:100vh}.side{width:230px;background:#090c11;border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;flex-shrink:0}
+.brand{padding:5px 10px 24px;border-bottom:1px solid var(--line);font-weight:800;font-size:19px;letter-spacing:-.4px}.tooth{font-size:30px;color:#36a0ff;margin-right:8px}
+.nav{display:grid;gap:8px;margin-top:22px}.nav button{color:#cbd3df;background:transparent;text-align:left;padding:13px 14px;border-radius:12px;display:flex;gap:12px;align-items:center;font-weight:600}.nav button.active{background:var(--blue);color:white;box-shadow:0 8px 24px #006aff35}.ico{width:22px;text-align:center;font-size:19px}.sidebottom{margin-top:auto;display:grid;gap:8px}
+.main{flex:1;min-width:0;padding:28px 32px;max-width:1600px;margin:0 auto;width:100%}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.heading h1{font-size:32px;margin:0 0 4px;letter-spacing:-1px}.muted{color:var(--muted)}.topright{display:flex;align-items:center;gap:12px}.search{background:var(--panel);border:1px solid var(--line);border-radius:30px;padding:11px 16px;color:var(--text);width:240px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px}.stat,.card{background:linear-gradient(145deg,#11151c,#0c0f14);border:1px solid var(--line);border-radius:17px}.stat{padding:18px 20px;display:flex;align-items:center;gap:15px}.stat .symbol{height:48px;width:48px;border-radius:14px;background:#102b51;color:#4b9cff;display:grid;place-items:center;font-size:23px}.stat strong{display:block;font-size:25px}.stat small{color:var(--muted)}
+.card{overflow:hidden;margin-bottom:18px}.cardhead{padding:17px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}.cardhead h2{font-size:20px;margin:0}.btn{border-radius:11px;padding:11px 16px;background:var(--blue);color:white;font-weight:700}.btn.secondary{background:#202735;color:#e9eef8;border:1px solid #303a4b}.btn.danger{background:#3a171c;color:#ff9aa2}.btn.green{background:#103b2b;color:#72e6b4}.btn.small{padding:7px 10px;font-size:13px}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:760px}th,td{text-align:left;padding:14px 16px;border-bottom:1px solid #202630;white-space:nowrap}th{font-size:13px;color:#aab5c5;background:#141922}td{color:#e8edf5}tr:last-child td{border-bottom:0}.empty{padding:35px;text-align:center;color:var(--muted)}
+.pill{display:inline-block;border-radius:30px;padding:5px 10px;font-size:12px;font-weight:700}.ready{background:#103b2b;color:#65e2aa}.doing{background:#102d55;color:#78b5ff}.waiting{background:#422a12;color:#ffc06a}.deleted{background:#42191e;color:#ff929a}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pad{padding:20px}.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.field{display:grid;gap:6px}.field label{color:#c5cedb;font-weight:650;font-size:13px}.field input,.field select,.field textarea{width:100%;background:#090d13;border:1px solid #303949;border-radius:10px;color:white;padding:11px 12px;outline:none}.field textarea{min-height:80px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue)}.actions{display:flex;gap:8px;flex-wrap:wrap}.total{font-size:22px;font-weight:800;color:#58d99e}.list{display:grid;gap:9px}.listrow{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 14px;background:#0b1017;border:1px solid var(--line);border-radius:12px}
+.overlay{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modal{width:min(780px,100%);max-height:92vh;overflow:auto;background:#111720;border:1px solid #344052;border-radius:18px;padding:22px;box-shadow:0 25px 80px #000}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modalhead h2{margin:0}.close{background:transparent;color:white;font-size:24px}.hint{font-size:12px;color:var(--muted)}.mobilebar{display:none}
+@media(max-width:850px){.side{width:190px}.main{padding:22px 18px}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:21px}}
+@media(max-width:650px){.app{display:block;padding-bottom:76px}.side{display:none}.main{padding:20px 13px}.heading h1{font-size:26px}.top{align-items:flex-start}.topright .search{width:130px}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.stat .symbol{width:40px;height:40px}.stat strong{font-size:20px}.grid2{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr 1fr}.mobilebar{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;bottom:0;left:0;right:0;background:#090c11;border-top:1px solid var(--line);padding:7px 4px calc(7px + env(safe-area-inset-bottom));z-index:4}.mobilebar button{background:transparent;color:#aeb8c7;font-size:11px;display:grid;justify-items:center;gap:3px;padding:5px 1px}.mobilebar button.active{color:#58a0ff}.mobilebar span{font-size:19px}.cardhead{padding:14px}.tablewrap table{min-width:720px}}
+
+.reportfilters{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.reportfilters select{background:#090d13;border:1px solid #303949;border-radius:10px;color:#fff;padding:11px 14px;min-width:150px}
+.reportmonth{background:linear-gradient(145deg,#111722,#0b0f15);border:1px solid #29364a;border-radius:14px;margin:11px 0;overflow:hidden}
+.reportmonthhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;background:#151d2a;cursor:pointer}
+.reportmonthhead strong{font-size:16px}
+.reporttype{display:grid;grid-template-columns:minmax(130px,1.2fr) .7fr .8fr 1.2fr auto;gap:10px;align-items:center;padding:12px 16px;border-top:1px solid #202a38}
+.reporttype .dot{width:11px;height:11px;border-radius:50%;display:inline-block;margin-right:9px}
+.reportdetails{padding:10px 14px 14px;border-top:1px solid #202a38}
+.reportdetails table{min-width:650px}
+.reportmonthhead .monthtotal{color:#fff;font-weight:750}
+.reportsummary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.reportsummary .stat{min-width:0}
+.reportempty{padding:18px;color:var(--muted);text-align:center}
+@media(max-width:700px){.reporttype{grid-template-columns:1fr auto;gap:5px}.reporttype span:nth-child(2),.reporttype span:nth-child(3),.reporttype span:nth-child(4){font-size:12px}.reportsummary{grid-template-columns:1fr 1fr}.reportsummary .stat:last-child{grid-column:1/-1}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+ <div class="brand"><span class="tooth">◈</span> Dental<br>Lab Manager</div>
+ <nav class="nav" id="nav">
+  <button class="active" data-page="today"><span class="ico">▦</span>Bu gün</button>
+  <button data-page="month"><span class="ico">▥</span>Ay</button>
+  <button data-page="doctors"><span class="ico">♙</span>Həkimlər</button>
+  <button data-page="prices"><span class="ico">◇</span>Qiymətlər</button>
+  <button data-page="report"><span class="ico">▥</span>Hesabat</button>
+  <button data-page="archive"><span class="ico">▤</span>Arxiv və zibil qutusu</button>
+ </nav>
+ <div class="sidebottom">
+  <button class="nav" style="background:transparent;color:#aeb8c7;text-align:left;padding:12px" onclick="openPdfExport()">▧ PDF hesabat çapı</button>
+  <button class="nav" style="background:transparent;color:#aeb8c7;text-align:left;padding:12px" onclick="backup()">⇩ Məlumatları yedəklə</button>
+  <button class="nav" style="background:transparent;color:#aeb8c7;text-align:left;padding:12px" onclick="restoreBackup()">⇧ Yedəkdən bərpa et</button>
+ </div>
+</aside>
+<main class="main">
+ <header class="top"><div class="heading"><h1 id="pageTitle">Bu gün</h1><div class="muted" id="dateLabel"></div></div><div class="topright"><input class="search" id="search" placeholder="⌕  Axtarış..." oninput="render()"></div></header>
+ <section id="content"></section>
+</main>
+</div>
+<nav class="mobilebar" id="mobilebar">
+ <button class="active" data-page="today"><span>▦</span>Bu gün</button><button data-page="month"><span>▥</span>Ay</button><button data-page="doctors"><span>♙</span>Həkimlər</button><button data-page="prices"><span>◇</span>Qiymətlər</button><button data-page="report"><span>▥</span>Hesabat</button><button data-page="archive"><span>▤</span>Arxiv</button>
+</nav>
+<div class="overlay" id="overlay"><div class="modal"><div class="modalhead"><h2 id="modalTitle">Yeni iş</h2><button class="close" onclick="closeModal()">×</button></div><div id="modalBody"></div></div></div>
+<script>
+const KEY='dlm_dark_v2';
+const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const fmt=n=>Number(n||0).toLocaleString('az-AZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' AZN';
+let data=JSON.parse(localStorage.getItem(KEY)||'null')||{jobs:[],trash:[],doctors:[],prices:[{name:'Dizayn',price:0},{name:'Kəsim / CAM',price:0},{name:'Qlazur',price:0},{name:'Frizirovka',price:0},{name:'Digər',price:0}]};
+let page='today',editId=null;window.reportMonth=new Date().getMonth();window.reportYear=new Date().getFullYear();window.monthViewMonth=new Date().getMonth();window.monthViewYear=new Date().getFullYear();window.monthAuto=true;
+
+const DB_NAME='DentalLabManagerDB', DB_STORE='records';
+function openPersistentDB(){
+ return new Promise((resolve,reject)=>{
+  if(!('indexedDB' in window)){reject(new Error('IndexedDB dəstəklənmir'));return;}
+  const req=indexedDB.open(DB_NAME,1);
+  req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(DB_STORE))db.createObjectStore(DB_STORE)};
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+ });
+}
+async function saveToIndexedDB(){
+ const db=await openPersistentDB();
+ await new Promise((resolve,reject)=>{
+  const tx=db.transaction(DB_STORE,'readwrite');
+  tx.objectStore(DB_STORE).put(data,'main');
+  tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
+ });
+ db.close();
+}
+async function loadFromIndexedDB(){
+ const db=await openPersistentDB();
+ const value=await new Promise((resolve,reject)=>{
+  const tx=db.transaction(DB_STORE,'readonly'),req=tx.objectStore(DB_STORE).get('main');
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+ });
+ db.close();return value;
+}
+function save(){
+ const serialized=JSON.stringify(data);
+ try{localStorage.setItem(KEY,serialized)}catch(e){console.warn('LocalStorage yazılmadı:',e)}
+ saveToIndexedDB().catch(e=>console.warn('IndexedDB yaddaşı yazılmadı:',e));
+}
+async function initPersistentData(){
+ try{
+  const stored=localStorage.getItem(KEY);
+  if(!stored){
+   const backupData=await loadFromIndexedDB();
+   if(backupData&&Array.isArray(backupData.jobs)){
+    data=backupData;
+    try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}
+   }
+  }else{
+   // Mövcud brauzer məlumatı əsas götürülür və əlavə yaddaşa da yazılır.
+   saveToIndexedDB().catch(e=>console.warn(e));
+  }
+ }catch(e){console.warn('Davamlı yaddaş açıla bilmədi:',e)}
+ render();
+}
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function sum(arr){return arr.reduce((a,j)=>a+Number(j.qty)*Number(j.price),0)}
+function setPage(p){page=p;document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render()}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.page)));
+function render(){
+ const d=today(), jobs=data.jobs.filter(j=>j.date===d), q=(document.getElementById('search').value||'').toLowerCase();
+ document.getElementById('dateLabel').textContent=new Date().toLocaleDateString('az-AZ',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+ const titles={today:'Bu gün',month:'Ay üzrə hesabat',doctors:'Həkimlər',prices:'Qiymətlər',report:'Hesabat',archive:'Arxiv və zibil qutusu'};
+ document.getElementById('pageTitle').textContent=titles[page];
+ const root=document.getElementById('content');
+ if(page==='today'){
+ const filtered=jobs.filter(j=>(j.patient+' '+j.doctor+' '+j.type).toLowerCase().includes(q));
+ root.innerHTML=`<div class="stats">
+ <div class="stat"><div class="symbol">▦</div><div><strong>${jobs.length}</strong><small>Bu gün iş sayı</small></div></div>
+ <div class="stat"><div class="symbol" style="background:#103526;color:#39d99a">₼</div><div><strong>${fmt(sum(jobs))}</strong><small>Bu gün gəlir</small></div></div></div>
+ <div class="card"><div class="cardhead"><h2>Günün işləri (${filtered.length})</h2><button class="btn" onclick="openJob()">＋ Yeni iş</button></div>${table(filtered,false)}</div>`;
+ } else if(page==='month'){
+ const now=new Date(), months=['Yanvar','Fevral','Mart','Aprel','May','İyun','İyul','Avqust','Sentyabr','Oktyabr','Noyabr','Dekabr'];
+ if(window.monthAuto){window.monthViewMonth=now.getMonth();window.monthViewYear=now.getFullYear()}
+ const chosenMonth=window.monthViewMonth??now.getMonth(), chosenYear=window.monthViewYear??now.getFullYear();
+ const savedYears=data.jobs.map(j=>Number(String(j.date||'').slice(0,4))).filter(y=>Number.isFinite(y)&&y>=2026&&y<=now.getFullYear()); const firstYear=Math.min(2026,...savedYears); const years=Array.from({length:now.getFullYear()-firstYear+1},(_,i)=>now.getFullYear()-i);
+ const prefix=`${chosenYear}-${String(chosenMonth+1).padStart(2,'0')}`, m=data.jobs.filter(j=>String(j.date||'').startsWith(prefix)), days={};m.forEach(j=>days[j.date]=(days[j.date]||0)+j.qty*j.price);
+ root.innerHTML=`<div class="reportfilters"><select aria-label="Ay seç" onchange="window.monthViewMonth=Number(this.value);window.monthAuto=false;render()">${months.map((x,i)=>`<option value="${i}" ${i===chosenMonth?'selected':''}>${x}</option>`).join('')}</select><select aria-label="İl seç" onchange="window.monthViewYear=Number(this.value);window.monthAuto=false;render()">${years.map(y=>`<option value="${y}" ${y===chosenYear?'selected':''}>${y}</option>`).join('')}</select><button class="btn secondary small" onclick="window.monthAuto=true;render()">Cari aya qayıt</button></div>
+ <div class="stats"><div class="stat"><div class="symbol">▦</div><div><strong>${m.length}</strong><small>${months[chosenMonth]} iş sayı</small></div></div><div class="stat"><div class="symbol" style="background:#103526;color:#39d99a">₼</div><div><strong>${fmt(sum(m))}</strong><small>${months[chosenMonth]} gəlir</small></div></div><div class="stat"><div class="symbol" style="background:#172744;color:#72b2ff">▤</div><div><strong>${Object.keys(days).length}</strong><small>İş olan günlər</small></div></div></div>
+ <div class="card"><div class="cardhead"><h2>Günlük gəlir — ${months[chosenMonth]} ${chosenYear}</h2><span class="muted">${months[chosenMonth]} ${chosenYear}</span></div><div class="pad list">${Object.keys(days).sort().reverse().map(day=>`<div class="listrow"><span>${new Date(day+'T12:00:00').toLocaleDateString('az-AZ')}</span><b class="total">${fmt(days[day])}</b></div>`).join('')||'<div class="empty">Bu ay hələ iş qeydə alınmayıb.</div>'}</div></div><div class="card"><div class="cardhead"><h2>${months[chosenMonth]} ${chosenYear} — işlər</h2></div>${table(m,false)}</div>`;
+
+ } else if(page==='report'){
+ const now=new Date(), months=['Yanvar','Fevral','Mart','Aprel','May','İyun','İyul','Avqust','Sentyabr','Oktyabr','Noyabr','Dekabr'];
+ const savedYears=data.jobs.map(j=>Number(String(j.date||'').slice(0,4))).filter(y=>Number.isFinite(y)&&y>=2026&&y<=now.getFullYear()); const firstYear=Math.min(2026,...savedYears); const years=Array.from({length:now.getFullYear()-firstYear+1},(_,i)=>now.getFullYear()-i);
+ const chosenMonth=window.reportMonth??now.getMonth(), chosenYear=window.reportYear??now.getFullYear();
+ const monthJobs=data.jobs.filter(j=>String(j.date||'').startsWith(`${chosenYear}-${String(chosenMonth+1).padStart(2,'0')}`));
+ const groups={}; monthJobs.forEach(j=>{const k=j.type||'Digər';(groups[k]??=[]).push(j)});
+ const colors=['#1677ff','#8b5cf6','#20c982','#f4a340','#e45c91','#25b6c7'];
+ const typeRows=Object.entries(groups).map(([name,arr],i)=>`<div class="reporttype"><span><i class="dot" style="background:${colors[i%colors.length]}"></i><b>${esc(name)}</b></span><span>${arr.length} iş</span><span><b>${fmt(sum(arr))}</b></span><span class="muted">Orta qiymət: ${fmt(arr.length?sum(arr)/arr.reduce((a,j)=>a+Number(j.qty||0),0):0)}</span><button class="btn secondary small" onclick="showReportDetails('${encodeURIComponent(name)}',${chosenYear},${chosenMonth})">Göstər</button></div>`).join('');
+ const allYears=years.length?years:[now.getFullYear()];
+ root.innerHTML=`<div class="reportfilters"><select id="reportMonth" onchange="window.reportMonth=Number(this.value);render()">${months.map((m,i)=>`<option value="${i}" ${i===chosenMonth?'selected':''}>${m}</option>`).join('')}</select><select id="reportYear" onchange="window.reportYear=Number(this.value);render()">${allYears.map(y=>`<option value="${y}" ${y===chosenYear?'selected':''}>${y}</option>`).join('')}</select></div>
+ <div class="reportsummary">
+ <div class="stat"><div class="symbol">▦</div><div><strong>${monthJobs.length}</strong><small>Ümumi iş sayı</small></div></div>
+ <div class="stat"><div class="symbol" style="background:#103526;color:#39d99a">₼</div><div><strong>${fmt(sum(monthJobs))}</strong><small>Ümumi gəlir</small></div></div>
+ <div class="stat"><div class="symbol" style="background:#172744;color:#72b2ff">♙</div><div><strong>${new Set(monthJobs.map(j=>j.patient)).size}</strong><small>Pasiyent sayı</small></div></div>
+ </div>
+ <div class="card"><div class="cardhead"><h2>${months[chosenMonth]} ${chosenYear} — iş növləri</h2><b>${monthJobs.length} iş · ${fmt(sum(monthJobs))}</b></div>
+ ${typeRows||'<div class="reportempty">Bu ay üçün qeyd edilmiş iş yoxdur.</div>'}</div>
+ <div class="card"><div class="cardhead"><h2>İlin ayları</h2><span class="muted">${chosenYear}</span></div><div class="pad list">
+ ${months.map((m,i)=>{const prefix=`${chosenYear}-${String(i+1).padStart(2,'0')}`,arr=data.jobs.filter(j=>String(j.date||'').startsWith(prefix));return `<button class="listrow" style="width:100%;color:var(--text);text-align:left;cursor:pointer" onclick="showMonthDetails(${chosenYear},${i})"><b>${m}</b><span>${arr.length} iş</span><b class="total">${fmt(sum(arr))}</b></button>`}).join('')}
+ </div></div>`;
+ } else if(page==='doctors'){
+ root.innerHTML=`<div class="card"><div class="cardhead"><h2>Həkim siyahısı</h2><button class="btn" onclick="addDoctor()">＋ Həkim əlavə et</button></div><div class="pad list">${data.doctors.map((x,i)=>`<div class="listrow"><button class="btn secondary" style="background:transparent;border:0;padding:0;text-align:left;color:var(--text);flex:1" onclick="showDoctorJobs('${encodeURIComponent(x)}')"><b>${esc(x)}</b><span class="muted"> — Pasiyentlərə bax</span></button><button class="btn danger small" onclick="removeDoctor(${i})">Sil</button></div>`).join('')||'<div class="empty">Hələ həkim əlavə edilməyib. Yeni iş yazarkən də həkim adı əlavə edə bilərsən.</div>'}</div></div>`;
+ } else if(page==='prices'){
+ root.innerHTML=`<div class="card"><div class="cardhead"><h2>İş növləri və qiymətlər</h2><button class="btn" onclick="addPrice()">＋ İş növü əlavə et</button></div><div class="tablewrap"><table><thead><tr><th>İş növü</th><th>Bir ədədin qiyməti</th><th></th></tr></thead><tbody>${data.prices.map((x,i)=>`<tr><td>${esc(x.name)}</td><td><input aria-label="Qiymət" type="number" min="0" step=".01" value="${x.price}" style="width:130px;background:#090d13;color:white;border:1px solid #303949;border-radius:8px;padding:8px" onchange="changePrice(${i},this.value)"> AZN</td><td><button class="btn danger small" onclick="removePrice(${i})">Sil</button></td></tr>`).join('')}</tbody></table></div><div class="pad hint">Qiyməti dəyişəndə yalnız sonrakı işlərə tətbiq olunur. Əvvəlki işlərin qiyməti olduğu kimi qalır.</div></div>`;
+ } else {
+ root.innerHTML=`<div class="card"><div class="cardhead"><h2>Arxivlənmiş işlər</h2><span class="muted">${data.jobs.length} iş</span></div>${table(data.jobs.filter(j=>j.date!==today()),true)}</div><div class="card"><div class="cardhead"><h2>Zibil qutusu</h2><span class="muted">${data.trash.length} iş</span></div>${table(data.trash,true,true)}</div><div class="pad hint">İş silindikdə əvvəlcə zibil qutusuna düşür. Buradan bərpa edə və ya birdəfəlik silə bilərsən.</div>`;
+ }
+}
+function table(arr,archived,trash=false){
+ if(!arr.length)return '<div class="empty">Burada hələ qeyd yoxdur.</div>';
+ return `<div class="tablewrap"><table><thead><tr><th>№</th><th>Pasiyent</th><th>Həkim</th><th>İş növü</th><th>Say</th><th>Qiymət</th><th>Tarix</th><th>Əməliyyat</th></tr></thead><tbody>${arr.map((j,i)=>`<tr><td>${i+1}</td><td>${esc(j.patient)}</td><td>${esc(j.doctor)}</td><td>${esc(j.type)}</td><td>${j.qty}</td><td>${fmt(j.qty*j.price)}</td><td>${j.date}</td><td><div class="actions">${trash?`<button class="btn green small" onclick="restore('${j.id}')">Bərpa</button><button class="btn danger small" onclick="permanentDelete('${j.id}')">Sil</button>`:`<button class="btn secondary small" onclick="editJob('${j.id}')">Dəyiş</button><button class="btn danger small" onclick="toTrash('${j.id}')">Sil</button>`}</div></td></tr>`).join('')}</tbody></table></div>`;
+}
+
+
+
+function openPdfExport(){
+ const months=['Yanvar','Fevral','Mart','Aprel','May','İyun','İyul','Avqust','Sentyabr','Oktyabr','Noyabr','Dekabr'];
+ const years=[...new Set([new Date().getFullYear(),...data.jobs.map(j=>Number(String(j.date||'').slice(0,4))).filter(y=>y>0)])].sort((a,b)=>b-a);
+ const m=new Date().getMonth(), y=new Date().getFullYear();
+ document.getElementById('modalTitle').textContent='Aylıq hesabatı PDF çap et';
+ document.getElementById('modalBody').innerHTML=`<div class="formgrid">
+  <div class="field"><label>Ay seç</label><select id="pdfMonth">${months.map((x,i)=>`<option value="${i}" ${i===m?'selected':''}>${x}</option>`).join('')}</select></div>
+  <div class="field"><label>İl seç</label><select id="pdfYear">${years.map(v=>`<option value="${v}" ${v===y?'selected':''}>${v}</option>`).join('')}</select></div>
+  <div style="grid-column:1/-1;display:flex;justify-content:flex-end"><button class="btn" onclick="printSelectedMonthPdf()">PDF / Çap et</button></div>
+ </div>`;
+ document.getElementById('overlay').style.display='flex';
+}
+function printSelectedMonthPdf(){
+ const months=['Yanvar','Fevral','Mart','Aprel','May','İyun','İyul','Avqust','Sentyabr','Oktyabr','Noyabr','Dekabr'];
+ const month=Number(document.getElementById('pdfMonth').value), year=Number(document.getElementById('pdfYear').value);
+ const prefix=`${year}-${String(month+1).padStart(2,'0')}`;
+ const arr=data.jobs.filter(j=>String(j.date||'').startsWith(prefix)).sort((a,b)=>String(a.date||'').localeCompare(String(b.date||'')));
+ const groups={};arr.forEach(j=>{const k=j.type||'Digər';(groups[k]??=[]).push(j)});
+ const total=sum(arr), patients=new Set(arr.map(j=>j.patient).filter(Boolean)).size;
+ const rows=Object.entries(groups).map(([type,jobs])=>`<h2>${esc(type)} — ${jobs.length} iş</h2>
+ <table><thead><tr><th>Pasiyent</th><th>Həkim</th><th>Tarix</th><th>Say</th><th>Vahid qiymət</th><th>Cəmi</th></tr></thead><tbody>
+ ${jobs.map(j=>`<tr><td>${esc(j.patient)}</td><td>${esc(j.doctor)}</td><td>${esc(j.date)}</td><td>${Number(j.qty||0)}</td><td>${fmt(j.price)}</td><td>${fmt(Number(j.qty||0)*Number(j.price||0))}</td></tr>`).join('')}
+ </tbody></table>`).join('');
+ const w=window.open('','_blank');
+ if(!w){alert('Çap pəncərəsi bloklanıb. Microsoft Edge-də pop-up pəncərələrinə icazə ver.');return;}
+ w.document.write(`<!doctype html><html lang="az"><head><meta charset="utf-8"><title>${months[month]} ${year} — Hesabat</title>
+ <style>@page{size:A4;margin:14mm}body{font-family:Arial,sans-serif;color:#172033;font-size:12px}
+ h1{font-size:22px;margin:0 0 5px}h2{font-size:15px;margin:22px 0 8px;border-bottom:1px solid #ccd4df;padding-bottom:6px}
+ .muted{color:#5b6575}.summary{display:flex;gap:12px;margin:18px 0 22px}.box{border:1px solid #ccd4df;border-radius:7px;padding:10px;flex:1}
+ .box b{display:block;font-size:18px;margin-top:4px}table{width:100%;border-collapse:collapse;margin:8px 0 16px;page-break-inside:auto}
+ th,td{border:1px solid #d6dce5;padding:7px;text-align:left}th{background:#edf1f6}tr{page-break-inside:avoid}
+ .empty{padding:18px;border:1px solid #ccd4df;margin-top:20px;text-align:center}
+ </style></head><body><h1>Dental Lab Manager</h1><div class="muted">${months[month]} ${year} — Aylıq hesabat</div>
+ <div class="summary"><div class="box">Ümumi iş sayı<b>${arr.length}</b></div><div class="box">Pasiyent sayı<b>${patients}</b></div><div class="box">Ümumi gəlir<b>${fmt(total)}</b></div></div>
+ ${rows||'<div class="empty">Bu ay üçün qeyd edilmiş iş yoxdur.</div>'}
+ <script>window.onload=()=>window.print();<\/script><script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.warn));}<\/script>
+</body></html>`);
+ w.document.close();
+}
+
+function showDoctorJobs(encodedName){
+ const name=decodeURIComponent(encodedName);
+ const arr=data.jobs.filter(j=>j.doctor===name).sort((a,b)=>String(a.date||'').localeCompare(String(b.date||'')));
+ const patients=[...new Set(arr.map(j=>j.patient).filter(Boolean))];
+ document.getElementById('modalTitle').textContent=`${name} — pasiyent tarixçəsi`;
+ const patientList=patients.length?`<div class="card" style="margin-bottom:12px"><div class="cardhead"><h3>Pasiyentlər (${patients.length})</h3></div><div class="pad list">${patients.map((p,i)=>`<div class="listrow"><b>${i+1}. ${esc(p)}</b></div>`).join('')}</div></div>`:'';
+ const history=arr.length?`<div class="card"><div class="cardhead"><h3>Bütün işlər — köhnədən bu günə</h3><span class="muted">${arr.length} qeyd</span></div>${table(arr,false)}</div>`:'<div class="empty">Bu həkimin adına hələ pasiyent və iş qeydə alınmayıb.</div>';
+ document.getElementById('modalBody').innerHTML=patientList+history;
+ document.getElementById('overlay').style.display='flex';
+}
+
+function showMonthDetails(year,month){
+ const months=['Yanvar','Fevral','Mart','Aprel','May','İyun','İyul','Avqust','Sentyabr','Oktyabr','Noyabr','Dekabr'];
+ const prefix=`${year}-${String(month+1).padStart(2,'0')}`;
+ const arr=data.jobs.filter(j=>String(j.date||'').startsWith(prefix)).sort((a,b)=>String(a.date||'').localeCompare(String(b.date||'')));
+ document.getElementById('modalTitle').textContent=`${months[month]} ${year} — bütün işlər (${arr.length})`;
+ const grouped={};arr.forEach(j=>{const k=j.type||'Digər';(grouped[k]??=[]).push(j)});
+ const groups=Object.entries(grouped).map(([type,jobs])=>`<div class="card" style="margin:10px 0"><div class="cardhead"><h3>${esc(type)}</h3><b>${jobs.length} iş · ${fmt(sum(jobs))}</b></div>${table(jobs,false)}</div>`).join('');
+ document.getElementById('modalBody').innerHTML=arr.length?`<div class="reportsummary"><div class="stat"><div><strong>${arr.length}</strong><small>Ümumi iş sayı</small></div></div><div class="stat"><div><strong>${fmt(sum(arr))}</strong><small>Ümumi gəlir</small></div></div><div class="stat"><div><strong>${new Set(arr.map(j=>j.patient).filter(Boolean)).size}</strong><small>Pasiyent sayı</small></div></div></div>${groups}`:'<div class="empty">Bu ay üçün qeyd edilmiş iş yoxdur.</div>';
+ document.getElementById('overlay').style.display='flex';
+}
+
+function showReportDetails(encodedName,year,month){
+ const name=decodeURIComponent(encodedName),prefix=`${year}-${String(month+1).padStart(2,'0')}`;
+ const arr=data.jobs.filter(j=>String(j.date||'').startsWith(prefix)&&(j.type||'Digər')===name);
+ document.getElementById('modalTitle').textContent=`${name} — ${arr.length} iş`;
+ document.getElementById('modalBody').innerHTML=arr.length?`<div class="tablewrap"><table><thead><tr><th>Pasiyent</th><th>Həkim</th><th>Tarix</th><th>Say</th><th>Qiymət</th></tr></thead><tbody>${arr.map(j=>`<tr><td>${esc(j.patient)}</td><td>${esc(j.doctor)}</td><td>${esc(j.date)}</td><td>${j.qty}</td><td>${fmt(Number(j.qty)*Number(j.price))}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Bu iş növü üzrə qeyd yoxdur.</div>';
+ document.getElementById('overlay').style.display='flex';
+}
+
+function openJob(id=null){
+ editId=id;const j=id?data.jobs.find(x=>x.id===id):null;
+ document.getElementById('modalTitle').textContent=j?'İşi redaktə et':'Yeni iş əlavə et';
+ document.getElementById('modalBody').innerHTML=`<form onsubmit="saveJob(event)" class="formgrid">
+ <div class="field"><label>Pasiyent</label><input name="patient" required value="${esc(j?.patient||'')}" placeholder="Pasiyentin adı"></div>
+ <div class="field"><label>Həkim</label><input name="doctor" list="doctorlist" required value="${esc(j?.doctor||'')}" placeholder="Həkimin adı"><datalist id="doctorlist">${data.doctors.map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div>
+ <div class="field"><label>İş növü</label><select name="type" id="jobtype" onchange="setJobPriceFromType();updateTotal()">${data.prices.map(x=>`<option ${j?.type===x.name?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
+ <div class="field"><label>Say</label><input name="qty" type="number" min="1" step="1" required value="${j?.qty||1}" oninput="updateTotal()"></div>
+ <div class="field"><label>Bir ədədin qiyməti (AZN)</label><input name="price" id="jobprice" type="number" min="0" step=".01" required value="${j?.price??(data.prices[0]?.price||0)}" oninput="updateTotal()"></div>
+ <div class="field"><label>Tarix</label><input name="date" type="date" required value="${j?.date||today()}"></div>
+ <div class="field" style="grid-column:span 2"><label>Qeyd (istəyə bağlı)</label><input name="note" value="${esc(j?.note||'')}" placeholder="Əlavə məlumat"></div>
+ <div style="grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><b>Ümumi məbləğ: <span class="total" id="jobtotal">${fmt((j?.qty||1)*(j?.price??(data.prices[0]?.price||0)))}</span></b><button class="btn" type="submit">✓ Yadda saxla</button></div></form>`;
+ document.getElementById('overlay').style.display='flex';
+}
+function setJobPriceFromType(){const f=document.querySelector('#modalBody form');if(!f)return;const selected=data.prices.find(x=>x.name===f.type.value);if(selected)f.price.value=selected.price}
+function updateTotal(){const f=document.querySelector('#modalBody form');if(!f)return;const q=Number(f.qty.value||0),p=Number(f.price.value||0);document.getElementById('jobtotal').textContent=fmt(q*p)}
+function saveJob(e){e.preventDefault();const f=e.target, v=Object.fromEntries(new FormData(f).entries());const j={id:editId||String(Date.now()),patient:v.patient.trim(),doctor:v.doctor.trim(),type:v.type,qty:Number(v.qty),price:Number(v.price),date:v.date,note:v.note||''};if(editId){const i=data.jobs.findIndex(x=>x.id===editId);data.jobs[i]=j}else data.jobs.push(j);if(j.doctor&&!data.doctors.includes(j.doctor))data.doctors.push(j.doctor);save();closeModal();render()}
+function editJob(id){openJob(id)}
+function closeModal(){document.getElementById('overlay').style.display='none';editId=null}
+function toTrash(id){if(!confirm('Bu işi zibil qutusuna göndərmək istəyirsən?'))return;const i=data.jobs.findIndex(x=>x.id===id);if(i>=0)data.trash.push(data.jobs.splice(i,1)[0]);save();render()}
+function restore(id){const i=data.trash.findIndex(x=>x.id===id);if(i>=0)data.jobs.push(data.trash.splice(i,1)[0]);save();render()}
+function permanentDelete(id){if(!confirm('Bu işi birdəfəlik silmək istəyirsən?'))return;if(!confirm('Son təsdiq: bu əməliyyatı geri qaytarmaq mümkün olmayacaq. Davam edilsin?'))return;data.trash=data.trash.filter(x=>x.id!==id);save();render()}
+function addDoctor(){const n=prompt('Həkimin adını yaz:');if(n&&n.trim()){if(!data.doctors.includes(n.trim()))data.doctors.push(n.trim());save();render()}}
+function removeDoctor(i){if(confirm('Həkimi siyahıdan silmək istəyirsən?')){data.doctors.splice(i,1);save();render()}}
+function addPrice(){const n=prompt('Yeni iş növünün adı:');if(!n||!n.trim())return;const p=Number(prompt('Bir ədədin qiyməti (AZN):','0'));if(!Number.isFinite(p)||p<0)return;data.prices.push({name:n.trim(),price:p});save();render()}
+function changePrice(i,v){const p=Number(v);if(Number.isFinite(p)&&p>=0){data.prices[i].price=p;save()}}
+function removePrice(i){if(confirm('Bu iş növünü silmək istəyirsən?')){data.prices.splice(i,1);save();render()}}
+function backup(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Dental-Lab-Manager-yedek.json';a.click();URL.revokeObjectURL(a.href)}
+function restoreBackup(){
+ const input=document.createElement('input');input.type='file';input.accept='.json,application/json';
+ input.onchange=()=>{const file=input.files&&input.files[0];if(!file)return;const reader=new FileReader();
+ reader.onload=()=>{try{const parsed=JSON.parse(reader.result);if(!parsed||!Array.isArray(parsed.jobs)||!Array.isArray(parsed.trash)||!Array.isArray(parsed.prices))throw new Error('Format');
+ if(!confirm('Yedək faylındakı məlumatlar hazırkı məlumatları əvəz etsin?'))return;
+ data=parsed;save();render();alert('Məlumatlar bərpa edildi.');}catch(e){alert('Yedək faylı düzgün deyil.');}};
+ reader.readAsText(file);};input.click();
+}
+
+initPersistentData();
+// Cari ay avtomatik dəyişir; istifadəçi əvvəlki ay/ilə baxmağı seçibsə, seçimə toxunulmur.
+setInterval(()=>{if(page==='month'&&window.monthAuto)render()},60000);
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.warn));}</script>
+</body></html>

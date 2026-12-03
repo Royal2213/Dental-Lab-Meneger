@@ -1,0 +1,13 @@
+DENTAL LAB MANAGER — QURAŞDIRMA
+
+Bu paket PWA (ana ekrana/tətbiq kimi quraşdırılan veb tətbiq) versiyasıdır.
+
+VACİB:
+1) Offline rejim və quraşdırma üçün tətbiq HTTPS ünvanında yerləşdirilməlidir (localhost istisnadır). Sadəcə ZIP-i açıb index.html faylına iki dəfə klikləmək telefon/kompüterdə tam PWA quraşdırılması vermir.
+2) Kompüterdə Chrome/Edge-də HTTPS ünvanını açın, ünvan sətrindəki Install app / Tətbiqi quraşdır düyməsini seçin.
+3) iPhone-da Safari ilə HTTPS ünvanını açın → Share → Add to Home Screen.
+4) İlk dəfə internetlə açıldıqdan sonra tətbiqin faylları keşlənir və sonrakı açılışlarda offline işləyə bilər.
+5) Bu paketdə məlumatlar hər cihazın öz brauzer yaddaşında saxlanır. Kompüter və telefon arasında avtomatik sinxronizasiya HƏLƏ qoşulmayıb. Bunun üçün ayrıca bulud bazası və təhlükəsiz hesab girişi qurulmalıdır.
+6) Məlumat itkisinə qarşı tətbiqin “Məlumatları yedəklə” düyməsi ilə JSON ehtiyat nüsxəsi saxlayın.
+
+Bu, quraşdırıla bilən offline ilkin paketdir; bulud sinxronizasiyası hazır hesab/server bağlantısı olmadan aktiv sayıla bilməz.
