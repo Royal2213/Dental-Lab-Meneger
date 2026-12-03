@@ -1,0 +1,22 @@
+# Database and user data
+*.db
+*.sqlite
+*.sqlite3
+database/
+data/
+backups/
+*.json.bak
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies and build
+node_modules/
+dist/
+build/
+
+# System files
+.DS_Store
+Thumbs.db
